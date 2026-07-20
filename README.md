@@ -305,4 +305,4 @@ This project demonstrates:
 
 # 📄 License
 
-This project is developed for learning, portfolio, and demonstration purposes.
+NA
