@@ -1,70 +1,308 @@
-# Getting Started with Create React App
+# 💳 Card Management Console
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern **React-based Card Management Console** for bank employees to manage debit cards, credit cards, prepaid cards, and virtual cards. The application provides an intuitive interface for viewing card information, managing the card lifecycle, monitoring transactions, and interacting with the Card Management System backend through secure REST APIs.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+# 📖 Overview
 
-### `npm start`
+The Card Management Console is an administrative web application designed for banking operations teams. It communicates with the Spring Boot Card Management System to provide real-time card management capabilities.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+The application focuses on:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Modern user experience
+- Secure authentication
+- Responsive design
+- Efficient card management
+- REST API integration
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+# ✨ Features
 
-### `npm run build`
+## 🔐 Authentication
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Secure Login
+- JWT Authentication
+- Role-Based Access Control
+- Session Management
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Roles
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- Administrator
+- Bank Employee
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 📊 Dashboard
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- Total Cards
+- Active Cards
+- Blocked Cards
+- Expired Cards
+- Recent Transactions
+- Quick Statistics
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 💳 Card Management
 
-## Learn More
+Manage multiple card types:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- Debit Cards
+- Credit Cards
+- Prepaid Cards
+- Virtual Cards
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Available Actions
 
-### Code Splitting
+- View Cards
+- Search Cards
+- Filter Cards
+- Issue New Card
+- Activate Card
+- Block Card
+- Unblock Card
+- Close Card
+- Replace Card
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+## 👤 Customer Management
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- View Customers
+- Search Customers
+- Customer Profile
+- Customer Card List
+- Customer Details
 
-### Making a Progressive Web App
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 💰 Transaction Management
 
-### Advanced Configuration
+- View Transaction History
+- Filter Transactions
+- Search Transactions
+- Transaction Details
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
+## 🔔 Notifications
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+- Card Issued
+- Card Activated
+- Card Blocked
+- Card Expired
+- System Notifications
 
-### `npm run build` fails to minify
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## 🔍 Search & Filters
+
+- Search by Card Number
+- Search by Customer Name
+- Filter by Card Type
+- Filter by Status
+- Filter by Date
+- Pagination
+
+---
+
+# 🏗️ Frontend Architecture
+
+```text
+                      React Application
+                              │
+        ┌─────────────────────┼─────────────────────┐
+        │                     │                     │
+        ▼                     ▼                     ▼
+     Pages                Components            Services
+        │                     │                     │
+        ▼                     ▼                     ▼
+ Authentication        Shared UI           API Integration
+ Dashboard             Forms               Axios Client
+ Customers             Tables              JWT Service
+ Cards                 Cards               Auth Service
+ Transactions          Modals              Card Service
+ Notifications         Layout              Customer Service
+                              │
+                              ▼
+                     Spring Boot REST APIs
+                              │
+                              ▼
+                        PostgreSQL Database
+```
+
+---
+
+# 📁 Project Structure
+
+```text
+card-management-console
+│
+├── public
+│
+├── src
+│   ├── assets
+│   ├── components
+│   │   ├── common
+│   │   ├── cards
+│   │   ├── customers
+│   │   ├── dashboard
+│   │   ├── transactions
+│   │   └── layout
+│   │
+│   ├── pages
+│   │   ├── Login
+│   │   ├── Dashboard
+│   │   ├── Customers
+│   │   ├── Cards
+│   │   ├── Transactions
+│   │   └── Notifications
+│   │
+│   ├── services
+│   ├── hooks
+│   ├── context
+│   ├── routes
+│   ├── utils
+│   ├── constants
+│   ├── api
+│   └── styles
+│
+├── package.json
+└── README.md
+```
+
+---
+
+# 🛠️ Technology Stack
+
+| Category | Technology |
+|----------|------------|
+| Framework | React 19 |
+| Language | TypeScript |
+| Build Tool | Vite |
+| Routing | React Router |
+| State Management | Context API |
+| HTTP Client | Axios |
+| Styling | Tailwind CSS |
+| UI Components | Material UI |
+| Forms | React Hook Form |
+| Validation | Zod |
+| Icons | Lucide React |
+| Charts | Recharts |
+| Notifications | React Toastify |
+
+---
+
+# 📱 Application Pages
+
+- Login
+- Dashboard
+- Customers
+- Cards
+- Card Details
+- Transactions
+- Notifications
+- Profile
+- Settings
+
+---
+
+# 🔗 Backend Integration
+
+The frontend communicates with the Spring Boot backend using REST APIs.
+
+### Authentication
+
+```
+POST /api/auth/login
+POST /api/auth/refresh
+```
+
+### Customers
+
+```
+GET /api/customers
+GET /api/customers/{id}
+POST /api/customers
+PUT /api/customers/{id}
+DELETE /api/customers/{id}
+```
+
+### Cards
+
+```
+GET /api/cards
+GET /api/cards/{id}
+POST /api/cards
+PUT /api/cards/{id}
+
+PUT /api/cards/{id}/activate
+PUT /api/cards/{id}/block
+PUT /api/cards/{id}/unblock
+PUT /api/cards/{id}/close
+```
+
+### Transactions
+
+```
+GET /api/transactions
+GET /api/transactions/{id}
+```
+
+---
+
+# 🎨 UI Features
+
+- Responsive Design
+- Dark / Light Theme
+- Data Tables
+- Pagination
+- Sorting
+- Filtering
+- Search
+- Form Validation
+- Loading States
+- Error Handling
+- Toast Notifications
+- Confirmation Dialogs
+
+---
+
+# 🚀 Future Enhancements
+
+- Card Analytics Dashboard
+- Export Reports (PDF/Excel)
+- Real-Time Notifications
+- Multi-language Support
+- Activity Logs
+- Role Management
+- Audit History
+- Advanced Search
+- Dashboard Charts
+- Accessibility Improvements
+
+---
+
+# 🎯 Learning Objectives
+
+This project demonstrates:
+
+- React Architecture
+- Component-Based Design
+- TypeScript Best Practices
+- API Integration
+- JWT Authentication
+- Protected Routes
+- State Management
+- Form Handling
+- Responsive UI Design
+- Clean Code Principles
+- Modern Frontend Development
+
+---
+
+# 📄 License
+
+This project is developed for learning, portfolio, and demonstration purposes.
